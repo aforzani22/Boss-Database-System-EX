@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"<Unnamed>","l":"Enemy"},{"p":"<Unnamed>","l":"EnemyConsoleApp"},{"p":"<Unnamed>","l":"EnemyFileRepository"},{"p":"<Unnamed>","l":"EnemyGUI"},{"p":"<Unnamed>","l":"EnemyManager"},{"p":"<Unnamed>","l":"EnemyRepository"},{"p":"<Unnamed>","l":"EnemySqlRepository"}];updateSearchResults();

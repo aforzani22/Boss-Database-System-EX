@@ -1,26 +1,34 @@
 import java.sql.*;
 import java.util.ArrayList;
 
-
+/**
+ * Stores and retrieves enemy records using a SQLite.
+ */
 public class EnemySqlRepository implements EnemyRepository {
 
     private String databaseUrl;
     private String lastMessage;
 
+    /**
+     * Creates a repository using a database path provided by the user.
+     */
     public EnemySqlRepository(String databasePath) {
-        // The path comes from user
         databaseUrl = "jdbc:sqlite:" + databasePath;
         lastMessage = "Database repository ready.";
 
         createEnemyTable();
     }
 
-    // Open a connection to the database
+    /**
+     * Opens a connection to the database.
+     */
     private Connection connect() throws SQLException {
         return DriverManager.getConnection(databaseUrl);
     }
 
-    // Create the enemies
+    /**
+     * Creates the enemies table.
+     */
     private void createEnemyTable() {
         String sql = """
                 CREATE TABLE IF NOT EXISTS enemies (
@@ -48,7 +56,9 @@ public class EnemySqlRepository implements EnemyRepository {
         }
     }
 
-    // CREATE
+    /**
+     * Creates a new enemy.
+     */
     @Override
     public boolean addEnemy(Enemy enemy) {
         String sql = """
@@ -94,7 +104,9 @@ public class EnemySqlRepository implements EnemyRepository {
         }
     }
 
-    // READ
+    /**
+     * Reads all enemies.
+     */
     @Override
     public ArrayList<Enemy> getAllEnemies() {
         ArrayList<Enemy> enemies = new ArrayList<Enemy>();
@@ -145,7 +157,9 @@ public class EnemySqlRepository implements EnemyRepository {
         return enemies;
     }
 
-    // UPDATE
+    /**
+     * Updates an enemy.
+     */
     @Override
     public boolean updateEnemy(
             String originalName,
@@ -199,7 +213,9 @@ public class EnemySqlRepository implements EnemyRepository {
         }
     }
 
-    // DELETE
+    /**
+     * Deletes an enemy by name.
+     */
     @Override
     public boolean removeEnemyByName(String name) {
         String sql = """
